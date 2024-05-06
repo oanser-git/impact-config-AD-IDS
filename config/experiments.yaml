@@ -1,0 +1,43 @@
+# Paths for toy example (will be overridden for real data)
+datasets:
+  ids2017_dir: "data/ids2017"
+  ids2018_dir: "data/ids2018"
+  # Day-level file pattern: e.g., day_0.csv, day_1.csv, ...
+  day_pattern: "day_{day_id}.csv"
+
+  # IDS2017: D0 -- D3
+  ids2017_days: [0, 1, 2, 3]
+  # IDS2018: D4 -- D13
+  ids2018_days: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  all_days: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+# Column configuration
+columns:
+  label_column: "Label"
+  # List of the 14 features used in the paper (Table 1)
+  # Categorical: Src Port, Dst Port, Protocol
+  # Numeric: all others
+  feature_columns:
+    - "Src Port"
+    - "Dst Port"
+    - "Protocol"
+    - "Flow Duration"
+    - "Total Fwd Packets"
+    - "Total Bwd Packets"
+    - "Total Length of Fwd Packet"
+    - "Total Length of Bwd Packet"
+    - "Flow Bytes/s"
+    - "Flow Packets/s"
+    - "Fwd IAT Total"
+    - "Bwd IAT Total"
+    - "Fwd Packets/s"
+    - "Bwd Packets/s"
+  categorical_features:
+    - "Src Port"
+    - "Dst Port"
+    - "Protocol"
+
+# Output paths
+output:
+  results_dir: "results"
+  figures_dir: "figures"

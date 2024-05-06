@@ -1,0 +1,81 @@
+model:
+  name: "isotree_isolation_forest"
+  # Search space for the 7 hyper-parameters from the paper (Table 2)
+  hyperparameters:
+    - id: "Theta_1"
+      name: "sample_size"
+      type: "integer"
+      low: 256      # 2^8
+      high: 8192    # 2^13
+      log_scale: true
+      description: "Flows per tree; smaller is faster but may miss rare benign patterns."
+
+    - id: "Theta_2"
+      name: "ntrees"
+      type: "integer"
+      low: 50
+      high: 500
+      log_scale: false
+      description: "More trees reduce score variance at higher cost."
+
+    - id: "Theta_3"
+      name: "max_depth"
+      type: "integer"
+      low: 8
+      high: 64
+      log_scale: false
+      description: "Shallow trees isolate earlier and score moderate deviations higher."
+
+    - id: "Theta_4"
+      name: "ncol_sample"
+      type: "real"
+      low: 0.10
+      high: 1.00
+      log_scale: false
+      description: "Fraction of features tested at each split; affects overfitting."
+
+    - id: "Theta_5"
+      name: "prob_pick_col_by_range"
+      type: "real"
+      low: 0.0
+      high: 0.5
+      log_scale: false
+      description: "Enables random linear projections to capture multivariate structure."
+
+    - id: "Theta_6"
+      name: "min_gain"
+      type: "real"
+      low: 0.00001   # 1e-5
+      high: 0.1      # 1e-1
+      log_scale: true
+      description: "Minimum gain to keep splitting; controls granularity in noisy regions."
+
+    - id: "Theta_7"
+      name: "ntry"
+      type: "integer"
+      low: 1
+      high: 100
+      log_scale: false
+      description: "Candidate projections evaluated before the best split is chosen."
+
+  # Default configuration from isotree library
+  default:
+    sample_size: 256
+    ntrees: 100
+    max_depth: 10
+    ncol_sample: 1.0
+    prob_pick_col_by_range: 0.0
+    min_gain: 0.0
+    ntry: 10
+
+experiments:
+  n_outer_folds: 5
+  n_inner_folds: 4
+  n_bo_iterations: 200
+  n_seed_trials: 5
+  sample_ratio: 0.1
+  random_seed: 42
+  # Benign label value in the multi-class dataset
+  benign_label: "BENIGN"
+  # Number of top values for one-hot encoding of categorical features
+  top_n_categories: 20
