@@ -1,6 +1,6 @@
 # Impact of Configuration on AD IDS — Reproducibility Package
 
-This repository contains the core codebase for reproducing the experiments from *"An Empirical Study on Configuration Robustness of Unsupervised IDS"*.
+This repository contains the core codebase for reproducing the experiments from *"An Empirical Study on Configuration Robustness of Unsupervised IDS"* (NOMS 2026).
 
 ## Installation
 
